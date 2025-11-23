@@ -1,6 +1,3 @@
-tasks = []
-
-
 # Task class
 class Task:
     next_id = 1
@@ -21,6 +18,9 @@ class Task:
     def __str__(self):
         return f"[{'x' if self.completed else ' '}] {self.id}: {self.title}"
 
+    def to_dict(self):
+        return {"id": self.id, "title": self.title, "completed": self.completed}
+
 
 # Task management functions
 def add_task(task_list):
@@ -39,14 +39,7 @@ def list_tasks(task_list):
         print(task)
 
 
-def find_task_by_id(task_list, task_id):
-    for task in task_list:
-        if task.id == task_id:
-            return task
-    return None
-
-
-def toggle_task_complete(task_list):
+def find_task_by_id(task_list):
     error_msg = "Invalid task ID."
     while True:
         try:
@@ -61,7 +54,18 @@ def toggle_task_complete(task_list):
 
         break
 
-    task = find_task_by_id(task_list, task_id)
+    for task in task_list:
+        if task.id == task_id:
+            return task
+    return None
+
+
+def toggle_task_complete(task_list):
+    if not task_list:
+        print("No tasks to toggle.")
+        return
+
+    task = find_task_by_id(task_list)
 
     if task:
         if task.completed:
@@ -74,17 +78,24 @@ def toggle_task_complete(task_list):
         print("Task does not exist.")
 
 
-# TESTING
-# add_task(tasks, "do homework")
-# add_task(tasks, "idk lol")
+def delete_task(task_list):
+    if not task_list:
+        print("No tasks to delete.")
+        return
 
-# tasks[0].mark_complete()
+    task = find_task_by_id(task_list)
 
-# for task in tasks:
-#     print(task)
+    if task:
+        task_list.remove(task)
+        print(f"Deleted task {task.id}.")
+    else:
+        print("Task does not exist.")
 
 
-# tasks[0].mark_incomplete()
+def clear_all_tasks(task_list):
+    if not task_list:
+        print("No tasks to clear.")
+        return
 
-# for task in tasks:
-#     print(task)
+    task_list.clear()
+    print("All tasks have been cleared.")

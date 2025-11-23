@@ -5,6 +5,9 @@ import storage
 
 # Main function
 def main():
+    task_list = storage.load_tasks("tasks.json")
+
+    print("\n" * 100)
     while True:
         print("What would you like to do today?")
         print("1. Add task")
@@ -32,22 +35,29 @@ def main():
 
         match command:
             case 1:
-                tasks.add_task(tasks.tasks)
+                tasks.add_task(task_list)
             case 2:
-                print("Listing tasks...")
-                tasks.list_tasks(tasks.tasks)
+                tasks.list_tasks(task_list)
             case 3:
-                tasks.toggle_task_complete(tasks.tasks)
+                tasks.toggle_task_complete(task_list)
             case 4:
-                pass
+                tasks.delete_task(task_list)
             case 5:
-                pass
+                tasks.clear_all_tasks(task_list)
             case 6:
                 print("Goodbye!")
                 break
             case _:
                 print("Unknown command")
 
+        storage.save_tasks(task_list, "tasks.json")
 
+
+# Run main function
 if __name__ == "__main__":
+    # # Test data
+    # task_list.append(tasks.Task("Sample Task 1"))
+    # task_list.append(tasks.Task("Sample Task 2"))
+    # task_list.append(tasks.Task("Sample Task 3"))
+
     main()
